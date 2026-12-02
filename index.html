@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xaC9mFR9uiMBg55gT+Bpd0iGPfBLn6wjlFec+dh+G/4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ftqGbhqK2ThoEBxYoESyvcy1nQNx3PLH4SEC9bUrSO4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="theme-color" content="#4338CA">
 <meta name="description" content="Servicio técnico y reparación de celulares, computadoras y audio · demo del Sistema VB">
 <title>Tu Servicio Técnico · Sistema VB para servicio técnico y reparación (demo)</title>
@@ -249,6 +249,37 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
   #printArea .pb{page-break-before:always}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* facturador (como Almacén RAVE) */
+.fac-fbar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.4rem;margin:0 0 .8rem;position:sticky;top:0;z-index:4;background:var(--bg);padding:.35rem 0}
+.fac-fbar .fk{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.45rem .3rem;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:var(--ink);font:inherit;line-height:1.1}
+.fac-fbar .fk b{font-size:.82rem;font-weight:600;text-align:center}.fac-fbar .fk small{font-size:.72rem;color:var(--mut)}
+.fac-fbar .fk.on{border-color:var(--c1);background:var(--c1l);box-shadow:inset 0 0 0 1px var(--c1)}.fac-fbar .fk.gold{background:var(--c2);border-color:var(--c2);color:#fff}.fac-fbar .fk.gold small{color:#fff}
+.fac-fbar .fk:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.fac{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:16px;align-items:start}
+.fac-b{position:sticky;top:76px}
+.fac-chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.7rem 0 .2rem}.fac-chips .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .85rem;min-height:44px;cursor:pointer;font:inherit;font-size:.88rem;color:var(--ink);display:inline-flex;align-items:center;gap:.35rem}
+.fac-chips .chip i{width:.6rem;height:.6rem;border-radius:50%;display:inline-block}.fac-chips .chip.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.fac-h{margin:1rem 0 .5rem;font-size:1rem}
+.fac-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:.6rem}.fac-g.top{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.fac-t{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:150px;transition:box-shadow .15s,border-color .15s}
+.fac-t:hover{border-color:var(--c1m);box-shadow:var(--sh)}.fac-t:focus-visible{outline:3px solid var(--c1);outline-offset:2px}.fac-t[disabled]{opacity:.55;cursor:not-allowed}
+.fac-t.sm{min-height:120px}.fac-n{font-size:.9rem;line-height:1.25;flex:1}.fac-p{font-size:1.15rem}
+.fac-ic{width:100%;aspect-ratio:16/9;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.9rem}.fac-t.sm .fac-ic{font-size:1.5rem}
+.fac-ic.sm{width:40px;height:40px;aspect-ratio:auto;font-size:1.25rem;flex:none}
+.fac-lines{display:flex;flex-direction:column;gap:8px;margin-top:.6rem;max-height:46vh;overflow:auto}
+.fac-l{border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer}.fac-l.sel{border-color:var(--c2);box-shadow:inset 3px 0 0 var(--c2)}
+.fac-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}.fac-q label{font-size:.75rem;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.fac-q input{width:100%;text-align:right;font-size:1rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.fac-q input[readonly]{background:var(--bg)}
+.fac-tot{margin-top:12px;font-size:1.2rem}.fac-tot b{font-size:2rem}.fac-go{width:100%;min-height:56px;font-size:1.1rem}
+.fac-mob{display:none}
+@media(max-width:1100px){.fac-fbar{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:900px){.fac{grid-template-columns:1fr}.fac-b{position:static}.fac-fbar{position:static}
+ .fac-mob{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 18px rgba(20,32,43,.08)}
+ body:has(.fac-mob) .assist{bottom:calc(84px + env(safe-area-inset-bottom))!important}body:has(.fac-mob) #toasts{bottom:calc(90px + env(safe-area-inset-bottom))!important}
+ .fac-mob b{display:block;font-size:1.4rem}.fac-mob .btn{min-width:140px;min-height:48px}body:has(.fac-mob) #view{padding-bottom:84px}}
+#toasts>*:nth-last-child(n+3){display:none}
+@media(max-width:560px){.fac-fbar{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.4rem}.fac-fbar .fk{flex:0 0 84px;scroll-snap-align:start}.fac-g{grid-template-columns:repeat(2,minmax(0,1fr))}.fac-g.top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.fac-t{transition:none}}
 </style>
 </head>
 <body>
@@ -264,7 +295,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
    permisos, auditoría encadenada y notificaciones internas.
    Desarrollado por VINCULAR BUSINESS · (387) 4484132 · vincularbusiness@gmail.com
    ===================================================================== */
-const APP={name:'Tu Servicio Técnico',ver:'V26 · taller 1.0',variant:'demo',tz:'America/Argentina/Salta',build:'2026-12-01 23:30 UTC'};
+const APP={name:'Tu Servicio Técnico',ver:'V26 · taller 1.0',variant:'demo',tz:'America/Argentina/Salta',build:'2026-12-02 12:16 UTC'};
 const VB={name:'VINCULAR BUSINESS',cel:'(387) 4484132',wa:'https://wa.me/5493874484132',tel:'tel:+5493874484132',mail:'vincularbusiness@gmail.com',lema:'Tu idea, en buenas manos.'};
 
 /* ---------- utilidades ---------- */
@@ -1897,7 +1928,7 @@ const moneyIn=v=>{v=String(v==null?'':v).trim();if(v==='')return 0;const n=parse
 const moneyVal=c=>c?String(c/100).replace('.',','):'';
 
 /* payModal: título, importe a cobrar, cliente (para cuenta corriente), allowCc, onSubmit(lines,key) → crea el cobro */
-function payModal({title,amount,client,allowCc,note,onSubmit,onDone}){
+function payModal({title,amount,client,allowCc,note,onSubmit,onDone,pre}){
   const key=nid('k');const methods=Object.keys(METHODS).filter(m=>m!=='cc'||(allowCc&&client&&!client.anon&&client.ccLimitCents>0));
   const sess=openSession();
   let h=null;h=modal({title,sticky:true,html:'<div id="pm"></div>',buttons:[{label:'Cancelar'},{label:'Confirmar cobro',cls:'p',onClick:hh=>{const st=state();if(!st.chk.ok)throw new VBErr(st.chk.msg||'Revisá los importes.');
@@ -1916,7 +1947,7 @@ function payModal({title,amount,client,allowCc,note,onSubmit,onDone}){
     const prev={};if(h.$('#pm').children.length){for(const m of methods){const on=h.$('[data-pm="'+m+'"]');if(on)prev[m]={on:on.checked,a:h.$('[data-pa="'+m+'"]').value,r:(h.$('[data-pr="'+m+'"]')||{}).value,f:(h.$('[data-pf="'+m+'"]')||{}).value};}}
     h.$('#pm').innerHTML='<div class="row spread" style="margin-bottom:8px"><div><div class="mut sm">Importe a cobrar</div><div style="font-size:1.8rem" class="num"><b>'+esc(fmt(amount))+'</b></div></div>'+(note?'<div class="mut sm" style="max-width:55%;text-align:right">'+esc(note)+'</div>':'')+'</div>'
      +(!sess?'<div class="alert bad">'+ic('alert',18)+'La caja está cerrada. Abrila antes de cobrar.</div>':'')
-     +'<div class="col" style="gap:10px">'+methods.map(m=>{const p=prev[m]||{on:false,a:'',r:'',f:''};
+     +'<div class="col" style="gap:10px">'+methods.map(m=>{const p=prev[m]||(pre===m&&methods.includes(pre)?{on:true,a:(amount/100).toFixed(2).replace('.',','),r:'',f:''}:{on:false,a:'',r:'',f:''});
        return '<div class="card flat" style="padding:10px"><div class="row" style="flex-wrap:nowrap"><label class="chk" style="min-width:190px"><input type="checkbox" data-pm="'+m+'"'+(p.on?' checked':'')+'><span><b>'+esc(METHODS[m])+'</b></span></label>'
         +'<div class="field grow" style="min-width:120px"><label class="sr-only" for="pa-'+m+'">Importe en '+esc(METHODS[m])+'</label><input type="text" inputmode="decimal" data-money id="pa-'+m+'" data-pa="'+m+'" placeholder="Importe" value="'+esc(p.a)+'" '+(p.on?'':'disabled')+'></div>'
         +'<button type="button" class="btn xs" data-resto="'+m+'" '+(p.on?'':'disabled')+'>Resto</button></div>'
@@ -2027,6 +2058,80 @@ function salesTable(){
   const ss=[...S.sales].sort((a,b)=>b.ts-a.ts).slice(0,12);
   return ss.length?tableWrap('<table class="tbl"><thead><tr><th scope="col">N.º</th><th scope="col">Fecha</th><th scope="col">Detalle</th><th scope="col" class="r">Total</th><th scope="col">Estado</th></tr></thead><tbody>'+ss.map(s=>'<tr><td>#'+s.n+'</td><td class="nowrap">'+esc(fdt(s.ts))+'</td><td>'+esc(s.items.map(i=>fq(i.qty)+' × '+i.desc).join(', '))+'</td><td class="r num">'+esc(fmt(s.totalCents))+'</td><td>'+(s.status==='anulada'?badge('Anulada','bad'):badge('Cobrada','ok'))+(can('void_pay')&&s.status!=='anulada'&&s.paymentId?' <button type="button" class="btn xs d" data-act="payVoid" data-id="'+s.paymentId+'">Anular</button>':'')+'</td></tr>').join('')+'</tbody></table>'):'<div class="empty">Todavía no hay ventas de mostrador.</div>';
 }
+
+/* ===== Facturador del Sistema VB (como Almacén RAVE) para la venta de mostrador =====
+   Barra de teclas F1–F12, buscador con lector de códigos, «⚡ Más vendidos», tarjetas por rubro con ícono,
+   ticket con cantidad/precio/importe, cobro con F12 y barra inferior en el celular (si se corta la luz de la PC
+   se sigue vendiendo desde el teléfono). Usa la misma venta y caja del sistema: saleCreate + payModal. */
+UI.cart.method=UI.cart.method||'efectivo';UI.cart.cat=UI.cart.cat||'';UI.cart.sel=UI.cart.sel||0;
+const FK_ST=[
+ {n:1,l:'Efectivo',act:'fkPay',m:'efectivo'},{n:2,l:'Débito',act:'fkPay',m:'debito'},{n:3,l:'Crédito',act:'fkPay',m:'credito'},{n:4,l:'Transfer.',act:'fkPay',m:'transferencia'},
+ {n:5,l:'QR / billetera',act:'fkPay',m:'qr'},{n:6,l:'Cta. cte.',act:'fkPay',m:'cc'},{n:7,l:'Borrar op.',act:'cartClear'},{n:8,l:'Cliente',act:'fkCli'},
+ {n:9,l:'Cantidad',act:'fkQty'},{n:10,l:'Quitar línea',act:'fkDel'},{n:11,l:'Buscar',act:'fkSearch'},{n:12,l:'Cobrar',act:'cartPay',gold:true}];
+const FAC_IC=[[/mouse|teclado/i,'🖱️'],[/disco|ssd|memoria|ram|pendrive|nvme/i,'💾'],[/celular|módulo|modulo|pin de carga|smart|teléfono|telefono/i,'📱'],[/parlante|audio|auricular|sonido|driver/i,'🔊'],[/batería|bateria|pila|18650/i,'🔋'],[/cargador|fuente|cable|usb|hdmi/i,'🔌'],
+ [/mouse|teclado/i,'🖱️'],[/disco|ssd|memoria|ram|pendrive|nvme/i,'💾'],[/pantalla|display|monitor/i,'🖥️'],[/notebook|bisagra|pc\b|computadora/i,'💻'],[/impresora|cartucho|tóner|toner|tinta/i,'🖨️'],
+ [/pasta|limpieza|alcohol|spray/i,'🧴'],[/funda|templado|protector/i,'🛡️'],[/consola|joystick/i,'🎮']];
+const FAC_COL=['#EEF2FF','#FFEDD5','#DCFCE7','#FCE7F3','#E0F2FE','#FEF9C3','#EDE9FE','#F1F5F9'];
+function facIcon(it){const t=it.name+' '+itemCat(it).name;const h=FAC_IC.find(x=>x[0].test(t));return h?h[1]:'📦';}
+function facCol(it){let h=0;for(const ch of it.name)h=(h*31+ch.charCodeAt(0))>>>0;return FAC_COL[h%FAC_COL.length];}
+function facTop(){const c={};for(const s of S.sales){if(s.status!=='ok')continue;for(const r of s.items)c[r.itemId]=(c[r.itemId]||0)+r.qty;}
+ return Object.keys(c).sort((a,b)=>c[b]-c[a]).map(id=>S.items.find(i=>i.id===id)).filter(i=>i&&!i.archived&&i.sellable).slice(0,6);}
+function facList(){const q=UI.cart.q.trim().toLowerCase();return S.items.filter(i=>!i.archived&&i.sellable&&(!UI.cart.cat||i.catId===UI.cart.cat)&&(!q||(i.name+' '+i.sku).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));}
+function facTile(i,small){const av=availOf(i.id);const no=i.requireStock&&av<=0;
+ return '<button type="button" class="fac-t'+(small?' sm':'')+'" data-act="cartAdd" data-id="'+i.id+'"'+(no?' disabled aria-disabled="true"':'')+' aria-label="'+esc(i.name+', '+fmt(i.priceCents)+(no?', sin stock':''))+'">'
+  +'<span class="fac-ic" style="background:'+facCol(i)+'" aria-hidden="true">'+facIcon(i)+'</span><span class="fac-n">'+esc(i.name)+'</span><b class="fac-p num">'+esc(fmt(i.priceCents))+'</b>'
+  +'<small class="'+(no?'bad':'mut')+'">'+(no?'Sin stock':'Stock '+esc(fq(av)))+'</small></button>';}
+function facGrid(){const l=facList();return l.length?'<div class="fac-g">'+l.map(i=>facTile(i)).join('')+'</div>':'<p class="mut">No hay artículos con ese nombre o código.</p>';}
+function facBar(){return '<div class="fac-fbar" role="toolbar" aria-label="Atajos de teclado F1 a F12">'+FK_ST.map(k=>'<button type="button" class="fk'+(k.gold?' gold':'')+(k.m&&UI.cart.method===k.m?' on':'')+'" data-act="'+k.act+'"'+(k.m?' data-m="'+k.m+'"':'')+' aria-label="'+esc(k.l)+' (F'+k.n+')"><b>'+esc(k.l)+'</b><small>F'+k.n+'</small></button>').join('')+'</div>';}
+function facCart(){const L=UI.cart.items;const tot=cartTotal();if(UI.cart.sel>=L.length)UI.cart.sel=Math.max(0,L.length-1);
+ return '<div class="card fac-cart"><div class="row spread"><h3 style="margin:0">Ticket</h3><span class="mut sm">'+L.length+' línea'+(L.length===1?'':'s')+'</span></div>'
+  +(L.length?'<div class="fac-lines">'+L.map((r,i)=>{const it=getItem(r.itemId);return '<div class="fac-l'+(i===UI.cart.sel?' sel':'')+'" data-act="facSel" data-i="'+i+'"><div class="row" style="flex-wrap:nowrap;gap:.55rem"><span class="fac-ic sm" style="background:'+facCol(it)+'" aria-hidden="true">'+facIcon(it)+'</span><b class="grow">'+esc(it.name)+'</b><button type="button" class="btn xs fac-x" data-act="cartDel" data-i="'+i+'" aria-label="Quitar '+esc(it.name)+'">✕</button></div>'
+   +'<div class="fac-q"><label>Cant.<input type="text" inputmode="decimal" id="fq-'+i+'" value="'+esc(fq(r.qty))+'" data-chg="cartQty" data-i="'+i+'"></label><label>Precio $<input type="text" value="'+esc(fmt(it.priceCents))+'" readonly tabindex="-1"></label><label>Importe $<input type="text" value="'+esc(fmt(Math.round(r.qty*it.priceCents)))+'" readonly tabindex="-1"></label></div></div>';}).join('')+'</div>'
+   :'<p class="mut" style="margin:.6rem 0">Escaneá un código o tocá un artículo para agregarlo.</p>')
+  +'<div class="field" style="margin-top:10px"><label for="ct-c">Cliente (opcional; necesario para cuenta corriente)</label><select id="ct-c" data-chg="cartCli">'+opts(S.clients.filter(c=>!c.anon).map(c=>[c.id,c.name]),UI.cart.clientId,'Consumidor final')+'</select></div>'
+  +'<div class="row spread fac-tot"><span>Total</span><b class="num">'+esc(fmt(tot))+'</b></div><p class="mut sm" style="margin:.2rem 0 .6rem">Medio elegido: <b>'+esc(METHODS[UI.cart.method]||'Efectivo')+'</b></p>'
+  +'<button type="button" class="btn p lg fac-go" data-act="cartPay"'+(L.length?'':' disabled')+'>Cobrar (F12)</button>'
+  +'<div class="row" style="margin-top:8px"><button type="button" class="btn" data-act="cartClear"'+(L.length?'':' disabled')+'>Borrar operación (F7)</button></div></div>';}
+function facMob(){const L=UI.cart.items;return '<div class="fac-mob" aria-label="Total y cobro"><div><small class="mut">'+L.length+' línea'+(L.length===1?'':'s')+'</small><b class="num">'+esc(fmt(cartTotal()))+'</b></div><button type="button" class="btn p" data-act="cartPay"'+(L.length?'':' disabled')+'>Cobrar</button></div>';}
+SCREENS.mostrador.view=function(){const top=facTop();const cats=S.cats.filter(c=>S.items.some(i=>i.catId===c.id&&!i.archived&&i.sellable));
+ return pageHead('Venta de mostrador','Accesorios y repuestos que se venden sin orden de reparación. Descuentan stock y entran a la caja.')
+  +(!openSession()?'<div class="alert warn">'+ic('alert',18)+'La caja está cerrada. <a href="#panel/caja">Abrila</a> para poder cobrar.</div>':'')
+  +facBar()+'<div class="fac"><div class="fac-a"><div class="card"><div class="field" style="margin:0"><label for="ct-q" class="sr-only">Buscar artículo o código</label><input type="search" id="ct-q" placeholder="🔎 Buscar o escanear código (F11) · Enter agrega" value="'+esc(UI.cart.q)+'" data-inp="cartQ" autocomplete="off"></div>'
+  +(cats.length>1?'<div class="fac-chips" role="group" aria-label="Rubros"><button type="button" class="chip'+(UI.cart.cat?'':' on')+'" data-act="facCat" data-c="">Todos</button>'+cats.map(c=>'<button type="button" class="chip'+(UI.cart.cat===c.id?' on':'')+'" data-act="facCat" data-c="'+c.id+'"><i style="background:'+esc(c.color)+'"></i>'+esc(c.name)+'</button>').join('')+'</div>':'')
+  +(top.length&&!UI.cart.q&&!UI.cart.cat?'<h3 class="fac-h">⚡ Más vendidos</h3><div class="fac-g top">'+top.map(i=>facTile(i,1)).join('')+'</div><h3 class="fac-h">Todos los artículos</h3>':'')
+  +'<div id="ct-list">'+facGrid()+'</div></div></div><div class="fac-b" id="ct-cart">'+facCart()+'</div></div>'
+  +'<div class="card" style="margin-top:16px"><h3>Últimas ventas</h3>'+salesTable()+'</div>';};
+SCREENS.mostrador.after=function(){const o=document.querySelector('.fac-mob');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',facMob());const q=$('#ct-q');if(q&&matchMedia('(min-width:900px)').matches)q.focus();};
+{const _rv=renderView;renderView=function(){if(UI.screen!=='mostrador'){const o=document.querySelector('.fac-mob');if(o)o.remove();}return _rv.apply(this,arguments);};}
+function facRefresh(){const c=$('#ct-cart');if(c)c.innerHTML=facCart();const m=$('.fac-mob');if(m)m.outerHTML=facMob();const b=$('.fac-fbar');if(b)b.outerHTML=facBar();}
+INP.cartQ=el=>{UI.cart.q=el.value;const l=$('#ct-list');if(l)l.innerHTML=facGrid();};
+ACTS.cartAdd=el=>{const it=getItem(el.dataset.id);if(it.requireStock){const cur=(UI.cart.items.find(x=>x.itemId===it.id)||{qty:0}).qty;if(availOf(it.id)<cur+1){toast('No hay más stock de "'+it.name+'".','bad');return;}}
+ const i=UI.cart.items.findIndex(x=>x.itemId===it.id);if(i>=0){UI.cart.items[i].qty+=1;UI.cart.sel=i;}else{UI.cart.items.push({itemId:it.id,qty:1});UI.cart.sel=UI.cart.items.length-1;}facRefresh();};
+ACTS.cartDel=el=>{UI.cart.items.splice(+el.dataset.i,1);facRefresh();};
+ACTS.cartClear=()=>{UI.cart.items=[];UI.cart.clientId='';facRefresh();};
+CHG.cartQty=el=>{const q=parseQty(el.value);const r=UI.cart.items[+el.dataset.i];if(!r)return;if(isNaN(q)||q<=0){toast('La cantidad tiene que ser mayor a cero.','bad');}else{const it=getItem(r.itemId);if(it.requireStock&&availOf(it.id)<q)toast('Sólo hay '+fq(availOf(it.id))+' de "'+it.name+'".','bad');else r.qty=q;}facRefresh();};
+ACTS.facSel=el=>{UI.cart.sel=+el.dataset.i;$$('.fac-l').forEach((x,i)=>x.classList.toggle('sel',i===UI.cart.sel));};
+ACTS.facCat=el=>{UI.cart.cat=el.dataset.c;renderView();};
+ACTS.fkPay=el=>{UI.cart.method=el.dataset.m;if(UI.cart.items.length)ACTS.cartPay();else{facRefresh();toast('Medio elegido: '+METHODS[UI.cart.method]+'. Agregá artículos y cobrá con F12.');}};
+ACTS.fkCli=()=>{const s=$('#ct-c');if(s){s.focus();s.scrollIntoView({block:'center'});}};
+ACTS.fkQty=()=>{const i=$('#fq-'+UI.cart.sel);if(i){i.focus();i.select();}else toast('Agregá un artículo primero.');};
+ACTS.fkDel=()=>{if(!UI.cart.items.length)return;UI.cart.items.splice(UI.cart.sel,1);facRefresh();};
+ACTS.fkSearch=()=>{const q=$('#ct-q');if(q){q.focus();q.select();}};
+ACTS.cartPay=()=>{
+  if(!openSession()){toast('La caja está cerrada. Abrila para poder cobrar.','bad');return;}
+  if(!UI.cart.items.length){toast('Agregá al menos un artículo.','bad');return;}
+  const total=cartTotal();const c=UI.cart.clientId?getClient(UI.cart.clientId):null;const items=UI.cart.items.map(r=>({itemId:r.itemId,qty:r.qty}));
+  payModal({title:'Cobrar venta de mostrador',amount:total,client:c,allowCc:true,pre:UI.cart.method,note:items.length+' artículo'+(items.length>1?'s':''),
+    onSubmit:(lines,key)=>saleCreate({items,clientId:UI.cart.clientId||null,lines,key}),onDone:()=>{UI.cart.items=[];UI.cart.clientId='';UI.cart.q='';renderView();}});
+};
+/* lector de códigos / Enter en el buscador: código exacto o único resultado → al ticket */
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target||e.target.id!=='ct-q')return;e.preventDefault();const q=e.target.value.trim().toLowerCase();if(!q)return;
+ const ex=S.items.find(i=>!i.archived&&i.sellable&&String(i.sku).toLowerCase()===q);const l=facList();const it=ex||(l.length===1?l[0]:null);
+ if(it){ACTS.cartAdd({dataset:{id:it.id}});e.target.value='';UI.cart.q='';const g=$('#ct-list');if(g)g.innerHTML=facGrid();}else toast(l.length?'Hay varios artículos: tocá el que corresponde.':'No se encontró «'+e.target.value+'».','bad');});
+/* teclas F: sólo en la venta de mostrador; en la ventana de cobro F12 confirma */
+document.addEventListener('keydown',e=>{if(UI.screen!=='mostrador')return;const m=/^F(\d{1,2})$/.exec(e.key);if(!m)return;const n=+m[1];if(n<1||n>12)return;e.preventDefault();
+ const dl=document.querySelectorAll('.ov .modal');const dlg=dl[dl.length-1];if(dlg){if(n===12){const b=[...dlg.querySelectorAll('button')].find(b=>/Confirmar cobro/.test(b.textContent));if(b)b.click();}return;}
+ const k=FK_ST[n-1];if(ACTS[k.act])ACTS[k.act]({dataset:{m:k.m||''}});});
 
 /* =====================================================================
    INVENTARIO: repuestos, insumos, accesorios y herramientas.
@@ -2609,7 +2714,7 @@ function seedDemo(){
     ['PASTA','Pasta térmica (jeringa 4 g)','insumo','Insumos de taller',3500,6500,5,12,'F1',0],['ALC-1L','Alcohol isopropílico 1 L','insumo','Insumos de taller',7000,0,2,3,'F1',0,false,'lt'],['AIRE','Aire comprimido 400 ml','insumo','Insumos de taller',6000,0,3,8,'F2',0],
     ['TIN-N','Tinta negra compatible 70 ml','insumo','Tintas e impresión',4500,8000,4,10,'G1',2,true],['TIN-C','Tinta color compatible 70 ml','insumo','Tintas e impresión',4500,8000,4,3,'G1',2,true],
     ['CAB-HD','Cable HDMI 1,5 m','accesorio','Accesorios de venta',4000,9000,3,7,'H1',0],['CAB-UC','Cable USB-C 1 m','accesorio','Accesorios de venta',3000,7000,5,12,'H1',0],['PEN-32','Pendrive 32 GB','accesorio','Accesorios de venta',5500,10000,4,8,'H2',0],['PEN-64','Pendrive 64 GB','accesorio','Accesorios de venta',7500,13500,3,2,'H2',0],['KIT-LIMP','Kit de limpieza para pantallas','accesorio','Accesorios de venta',3500,7500,3,5,'H2',0]];
-  IT.push(['MOD-A32','Módulo pantalla Samsung A32','repuesto','Repuestos de celular',38000,59000,2,3,'C3',0],['MOD-G54','Módulo pantalla Motorola G54','repuesto','Repuestos de celular',36000,56000,2,2,'C3',0],['BAT-CEL','Batería de celular genérica','repuesto','Repuestos de celular',12000,22000,3,5,'C3',0],['PIN-UC','Pin de carga USB-C (placa)','repuesto','Repuestos de celular',3500,8000,5,10,'C3',0],['PAR-DRV','Parlante de reemplazo 4" 20 W','repuesto','Audio',9000,16000,2,4,'C4',0],['BAT-PAR','Batería de litio para parlante 18650 x3','repuesto','Audio',8000,15000,2,3,'C4',0]);
+  IT.push(['MOD-A32','Módulo pantalla Samsung A32','repuesto','Repuestos de celular',38000,59000,2,3,'C3',0],['MOD-G54','Módulo pantalla Motorola G54','repuesto','Repuestos de celular',36000,56000,2,2,'C3',0],['BAT-CEL','Batería de celular genérica','repuesto','Repuestos de celular',12000,22000,3,5,'C3',0],['PIN-UC','Pin de carga USB-C (placa)','repuesto','Repuestos de celular',3500,8000,5,10,'C3',0],['PAR-DRV','Parlante de reemplazo 4" 20 W','repuesto','Audio',9000,16000,2,4,'C4',0],['BAT-PAR','Batería de litio para parlante 18650 x3','repuesto','Audio',8000,15000,2,3,'C4',0],['TEM-9H','Vidrio templado 9H (varios modelos)','accesorio','Accesorios de venta',1500,6000,10,40,'H3',0],['FUN-SIL','Funda de silicona (varios modelos)','accesorio','Accesorios de venta',2500,8000,8,25,'H3',0],['CAR-20W','Cargador rápido USB-C 20 W','accesorio','Accesorios de venta',6000,14000,4,10,'H3',0],['AUR-BT','Auriculares inalámbricos bluetooth','accesorio','Accesorios de venta',9000,19000,3,6,'H3',0],['PAR-BT','Parlante bluetooth portátil 10 W','accesorio','Accesorios de venta',14000,28000,2,4,'H3',0]);
   const TOOLS=[['HER-MULT','Multímetro digital','Herramientas',2,'Banco 1'],['HER-DEST','Juego de destornilladores de precisión','Herramientas',3,'Banco 1'],['HER-PIST','Pistola de calor','Herramientas',1,'Banco 2'],['HER-SOLD','Soldador de punta fina','Herramientas',2,'Banco 2'],['HER-PROB','Probador de fuentes ATX','Herramientas',1,'Banco 2']];
   for(const r of IT)itemSave({name:r[1],sku:r[0],kind:r[2],catId:cat(r[3]),costCents:$p(r[4]),priceCents:$p(r[5]),min:r[6],initial:r[7],loc:r[8],supplierId:sup[r[9]].id,requireStock:true,sellable:r[10]===true||r[2]==='accesorio',unit:r[11]||'u'});
   for(const r of TOOLS)itemSave({name:r[1],sku:r[0],kind:'herramienta',catId:cat(r[2]),costCents:0,priceCents:0,min:0,toolQty:r[3],loc:r[4]});

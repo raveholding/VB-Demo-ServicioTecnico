@@ -10,7 +10,8 @@ Un solo archivo (`index.html`), funciona sin internet y abre con datos de ejempl
 - **Recepción:** cliente y equipo (tipo, marca, modelo, serie), checklist de accesorios por tipo de equipo, estado y fotos, falla, términos y firma.
 - **Taller:** órdenes por estado (diagnóstico, presupuesto, aprobación, en proceso, prueba, listo, entregado), tareas y cronómetro por técnico, pruebas de calidad por tipo de equipo, garantías.
 - **Presupuestos y mensajes por WhatsApp** (recibido, presupuesto, listo, demora).
-- **Caja y cobros, venta de mostrador, inventario de repuestos** (pantallas y baterías de celular, pines de carga, repuestos de PC y audio), proveedores y compras, clientes con historial de equipos, rentabilidad y notificaciones.
+- **Venta de mostrador con el facturador del Sistema VB:** atajos F1–F12 (medios de pago, borrar operación, cliente, cantidad, quitar línea, buscar y **F12 cobrar**), lector de códigos (Enter agrega), «⚡ Más vendidos», tarjetas por rubro y ticket con cantidad, precio e importe. En el celular, barra inferior con el total para seguir vendiendo si se corta la luz de la PC.
+- **Caja y cobros, inventario de repuestos** (pantallas y baterías de celular, pines de carga, repuestos de PC y audio), proveedores y compras, clientes con historial de equipos, rentabilidad y notificaciones.
 
 ## Compilar
 `python3 build.py` arma `index.html` desde `fuente/`. Pruebas: `cd fuente/t && VBFILE=index.html node walk.js` (también `flows.js`, `ui.js`, `ui2.js`, `resp.js`, `smoke.js`).

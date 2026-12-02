@@ -7,7 +7,7 @@ import base64, hashlib, re, sys, time
 from pathlib import Path
 here = Path(__file__).resolve().parent
 src = here / 'fuente'
-parts = ['p2-core.js','p3-domain.js','p4-ui.js','p5-public.js','p6-resumen.js','p7-ingreso.js','p8a-ordenes.js','p8b-detalle.js','p9-caja.js','p10-inventario.js','p11-compras.js','p12-clientes.js','p13-equipo.js','p14-reportes.js','p15-config.js','p16-asistente.js','p98-real.js','p99-seed.js','p99-boot.js']
+parts = ['p2-core.js','p3-domain.js','p4-ui.js','p5-public.js','p6-resumen.js','p7-ingreso.js','p8a-ordenes.js','p8b-detalle.js','p9-caja.js','p9b-facturador.js','p10-inventario.js','p11-compras.js','p12-clientes.js','p13-equipo.js','p14-reportes.js','p15-config.js','p16-asistente.js','p98-real.js','p99-seed.js','p99-boot.js']
 build = time.strftime('%Y-%m-%d %H:%M', time.gmtime()) + ' UTC'
 js0 = '\n'.join((src/p).read_text(encoding='utf-8') for p in parts).replace('__BUILD__', build)
 head0 = (src/'p1-head.html').read_text(encoding='utf-8')

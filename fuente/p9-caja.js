@@ -7,7 +7,7 @@ const moneyIn=v=>{v=String(v==null?'':v).trim();if(v==='')return 0;const n=parse
 const moneyVal=c=>c?String(c/100).replace('.',','):'';
 
 /* payModal: título, importe a cobrar, cliente (para cuenta corriente), allowCc, onSubmit(lines,key) → crea el cobro */
-function payModal({title,amount,client,allowCc,note,onSubmit,onDone}){
+function payModal({title,amount,client,allowCc,note,onSubmit,onDone,pre}){
   const key=nid('k');const methods=Object.keys(METHODS).filter(m=>m!=='cc'||(allowCc&&client&&!client.anon&&client.ccLimitCents>0));
   const sess=openSession();
   let h=null;h=modal({title,sticky:true,html:'<div id="pm"></div>',buttons:[{label:'Cancelar'},{label:'Confirmar cobro',cls:'p',onClick:hh=>{const st=state();if(!st.chk.ok)throw new VBErr(st.chk.msg||'Revisá los importes.');
@@ -26,7 +26,7 @@ function payModal({title,amount,client,allowCc,note,onSubmit,onDone}){
     const prev={};if(h.$('#pm').children.length){for(const m of methods){const on=h.$('[data-pm="'+m+'"]');if(on)prev[m]={on:on.checked,a:h.$('[data-pa="'+m+'"]').value,r:(h.$('[data-pr="'+m+'"]')||{}).value,f:(h.$('[data-pf="'+m+'"]')||{}).value};}}
     h.$('#pm').innerHTML='<div class="row spread" style="margin-bottom:8px"><div><div class="mut sm">Importe a cobrar</div><div style="font-size:1.8rem" class="num"><b>'+esc(fmt(amount))+'</b></div></div>'+(note?'<div class="mut sm" style="max-width:55%;text-align:right">'+esc(note)+'</div>':'')+'</div>'
      +(!sess?'<div class="alert bad">'+ic('alert',18)+'La caja está cerrada. Abrila antes de cobrar.</div>':'')
-     +'<div class="col" style="gap:10px">'+methods.map(m=>{const p=prev[m]||{on:false,a:'',r:'',f:''};
+     +'<div class="col" style="gap:10px">'+methods.map(m=>{const p=prev[m]||(pre===m&&methods.includes(pre)?{on:true,a:(amount/100).toFixed(2).replace('.',','),r:'',f:''}:{on:false,a:'',r:'',f:''});
        return '<div class="card flat" style="padding:10px"><div class="row" style="flex-wrap:nowrap"><label class="chk" style="min-width:190px"><input type="checkbox" data-pm="'+m+'"'+(p.on?' checked':'')+'><span><b>'+esc(METHODS[m])+'</b></span></label>'
         +'<div class="field grow" style="min-width:120px"><label class="sr-only" for="pa-'+m+'">Importe en '+esc(METHODS[m])+'</label><input type="text" inputmode="decimal" data-money id="pa-'+m+'" data-pa="'+m+'" placeholder="Importe" value="'+esc(p.a)+'" '+(p.on?'':'disabled')+'></div>'
         +'<button type="button" class="btn xs" data-resto="'+m+'" '+(p.on?'':'disabled')+'>Resto</button></div>'
