@@ -5,7 +5,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ftqGbhqK2ThoEBxYoESyvcy1nQNx3PLH4SEC9bUrSO4=' 'sha256-9hoYGkllDEzTqWxxGgzVGeZSQpVRwo04h7ctFFqv+ok=' 'sha256-cWYzOuZcxcpNXb6mInJo8Tixl/znyRaPbP4H/Od1TfQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ftqGbhqK2ThoEBxYoESyvcy1nQNx3PLH4SEC9bUrSO4=' 'sha256-9hoYGkllDEzTqWxxGgzVGeZSQpVRwo04h7ctFFqv+ok=' 'sha256-cWYzOuZcxcpNXb6mInJo8Tixl/znyRaPbP4H/Od1TfQ=' 'sha256-S+Nvq/tvEmwsDZ7RKVa09jdvntMXVz3RSTU+DduFvbA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="theme-color" content="#4338CA">
 <meta name="description" content="Servicio técnico y reparación de celulares, computadoras y audio · demo del Sistema VB">
 <title>Tu Servicio Técnico · Sistema VB para servicio técnico y reparación (demo)</title>
@@ -2937,7 +2937,7 @@ function tick(){var cont=document.querySelector(C.cont);document.querySelectorAl
  cont.classList.remove('vbl-on');var vis=getComputedStyle(cont).display!=='none'&&!cont.hidden&&cont.getClientRects().length>0;
  var ok=vis&&(!C.test||cont.textContent.indexOf(C.test)>=0);var card=document.querySelector(C.card);
  if(!ok||!card){cont.classList.remove('vbl-on');cont.querySelectorAll(':scope>.vbl-show,:scope>.vbl-foot').forEach(function(x){x.remove();});return;}
- cont.classList.add('vbl-on');cont.style.setProperty('--vbl-acc',C.acc);card.classList.add('vbl-card');
+ cont.classList.add('vbl-on');Array.prototype.forEach.call(card.querySelectorAll('p,div,small'),function(x){if(x.children.length<5&&/^Desarrollado por/.test((x.textContent||'').trim()))x.style.display='none';});cont.style.setProperty('--vbl-acc',C.acc);card.classList.add('vbl-card');
  if(!cont.querySelector(':scope>.vbl-show'))cont.appendChild(el('aside','vbl-show','<div class="vbl-sw"><h2>'+C.title+'</h2><p>'+C.sub+'</p>'+C.k.map(function(k){return '<div class="vbl-k"><i>'+k[0]+'</i><div><small>'+k[1]+'</small><b>'+k[2]+'</b></div></div>';}).join('')+'</div>'));
  if(!cont.querySelector(':scope>.vbl-foot')){var f=el('footer','vbl-foot','Desarrollado por <b>VINCULAR BUSINESS</b><div><a href="https://wa.me/5493874484132?text='+encodeURIComponent('Hola Vincular Business! Quiero información sobre el sistema.')+'" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">💬</a><a href="https://www.vincularbusiness.com.ar/" target="_blank" rel="noopener" title="Web" aria-label="Web">🌐</a><a href="mailto:vincularbusiness@gmail.com" title="Correo" aria-label="Correo">✉️</a></div>');card.insertAdjacentElement('afterend',f);}}
 setInterval(tick,400);document.addEventListener('DOMContentLoaded',tick);})();</script>
