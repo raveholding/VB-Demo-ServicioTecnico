@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
 
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ftqGbhqK2ThoEBxYoESyvcy1nQNx3PLH4SEC9bUrSO4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ftqGbhqK2ThoEBxYoESyvcy1nQNx3PLH4SEC9bUrSO4=' 'sha256-9hoYGkllDEzTqWxxGgzVGeZSQpVRwo04h7ctFFqv+ok=' 'sha256-cWYzOuZcxcpNXb6mInJo8Tixl/znyRaPbP4H/Od1TfQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="theme-color" content="#4338CA">
 <meta name="description" content="Servicio técnico y reparación de celulares, computadoras y audio · demo del Sistema VB">
 <title>Tu Servicio Técnico · Sistema VB para servicio técnico y reparación (demo)</title>
@@ -282,7 +283,24 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
 @media(max-width:560px){.fac-fbar{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.4rem}.fac-fbar .fk{flex:0 0 84px;scroll-snap-align:start}.fac-g{grid-template-columns:repeat(2,minmax(0,1fr))}.fac-g.top{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.fac-t{transition:none}}
 </style>
-<style id="vb-skin">/* V27.64 · estética Vincular Business */html:root{--bg:#0B0B0D!important;--card:#141417!important;--line:#27272A!important;--ink:#F4F4F5!important;--mut:#A1A1AA!important;--c1:#FF841A!important;--c1d:#E86F05!important;--c1l:#2A1D10!important;--c1m:#5A3410!important;--c2:#FFA552!important;--c2l:#2A1D10!important;--sh:none!important;color-scheme:dark}body{background:var(--bg);color:var(--ink)}input,select,textarea{background:#0F0F12!important;color:#F4F4F5!important;border-color:#27272A!important}.pub{background:#0B0B0D!important}.top{background:rgba(11,11,13,.92)!important}a.btn:not(.primary),.seg,.tbl-wrap,.foot,.toast{background:#141417!important;color:#F4F4F5!important}th{background:#18181B!important}.alert.bad{background:#2A1414!important;color:#FFB4AB!important}.alert.info{background:#10213A!important;color:#BBD5FF!important}.alert.ok{background:#0F2418!important;color:#A7E3BF!important}.alert.warn{background:#2A1F10!important;color:#F5D9A8!important}.side{background:#0B0B0D!important;border-right:1px solid #27272A}.nav a[aria-current=page]{background:#18181B!important;color:#fff!important;box-shadow:inset 3px 0 0 #FF841A}body,button,input,select,textarea{font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
+<style id="vb-skin">/* V27.64 · estética Vincular Business */html:root{--serif:"Plus Jakarta Sans",Inter,system-ui,sans-serif!important;--bg:#0B0B0D!important;--card:#141417!important;--line:#27272A!important;--ink:#F4F4F5!important;--mut:#A1A1AA!important;--c1:#FF841A!important;--c1d:#E86F05!important;--c1l:#2A1D10!important;--c1m:#5A3410!important;--c2:#FFA552!important;--c2l:#2A1D10!important;--sh:none!important;color-scheme:dark}body{background:var(--bg);color:var(--ink)}input,select,textarea{background:#0F0F12!important;color:#F4F4F5!important;border-color:#27272A!important}.pub{background:#0B0B0D!important}.top{background:rgba(11,11,13,.92)!important}a.btn:not(.primary),.seg,.tbl-wrap,.foot,.toast{background:#141417!important;color:#F4F4F5!important}th{background:#18181B!important}.alert.bad{background:#2A1414!important;color:#FFB4AB!important}.alert.info{background:#10213A!important;color:#BBD5FF!important}.alert.ok{background:#0F2418!important;color:#A7E3BF!important}.alert.warn{background:#2A1F10!important;color:#F5D9A8!important}.side{background:#0B0B0D!important;border-right:1px solid #27272A}.nav a[aria-current=page]{background:#18181B!important;color:#fff!important;box-shadow:inset 3px 0 0 #FF841A}body,button,input,select,textarea{font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
+<style id="vb-login-skin">
+.vbl-on{display:grid!important;grid-template-columns:minmax(0,45%) 55%;grid-auto-rows:auto;align-content:center;justify-items:center;min-height:100vh;padding:24px 0!important;margin:0!important;max-width:none!important;width:100%!important;background:#0B0B0D!important;font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative}
+.vbl-on>*{grid-column:1}
+.vbl-card{width:min(460px,calc(100% - 32px))!important;max-width:460px!important;background:rgba(20,20,23,.85)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:18px!important;box-shadow:0 18px 50px rgba(0,0,0,.28)!important;padding:24px 22px!important;color:#F4F4F5;margin:0 auto!important}
+.vbl-show{grid-column:2!important;grid-row:1/span 20;align-self:stretch;justify-self:stretch;position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:48px;overflow:hidden;background:radial-gradient(900px 600px at 70% 20%,color-mix(in srgb,var(--vbl-acc) 30%,transparent),transparent 60%),radial-gradient(700px 500px at 20% 90%,color-mix(in srgb,var(--vbl-acc) 14%,transparent),transparent 60%),linear-gradient(160deg,#141017,#0B0B0D 60%)}
+.vbl-on h1,.vbl-on h2,.vbl-sw h2{font-family:inherit!important}
+.vbl-sw{max-width:520px;width:100%;color:#F4F4F5}.vbl-sw h2{font-size:34px;line-height:1.15;margin:0 0 8px;font-weight:700;letter-spacing:-.02em;color:#fff}.vbl-sw>p{margin:0 0 22px;color:#C9C9CE;font-size:16px}
+.vbl-k{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.vbl-k i{font-style:normal;font-size:26px;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--vbl-acc) 20%,transparent)}.vbl-k small{display:block;color:#A1A1AA;font-size:13px}.vbl-k b{font-size:19px;color:#fff}
+.vbl-foot{margin-top:18px;text-align:center;font-size:12.5px;color:#A1A1AA}.vbl-foot b{color:#F4F4F5;letter-spacing:.04em}
+.vbl-foot div{display:flex;gap:10px;justify-content:center;margin-top:8px}.vbl-foot a{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#A1A1AA;text-decoration:none}
+.vbl-card .vbb,.vbl-card>.row:has(a[href*="wa.me"]),.vbl-card>.credit,.vbl-card>div:has(>.vbfoot){display:none!important}
+.vbl-card .ubtn{background:#141417!important;border-color:#27272A!important;color:#F4F4F5!important}.vbl-card .ubtn *{color:inherit}
+.vbl-card .ubtn:hover{border-color:var(--vbl-acc)!important}
+.vbl-card>div:last-child:has(a[href*="wa.me"]){display:none!important}
+@media (max-width:1023px){.vbl-on{grid-template-columns:1fr}.vbl-show{display:none!important}}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -2913,5 +2931,15 @@ window.VBC={get S(){return S;},flush:()=>saveNow(),sha256,auditVerify,reset:()=>
 window.VBC.ready=boot().catch(e=>{console.error('BOOT',e);document.getElementById('root').innerHTML='<div class="pub"><div class="wrap"><div class="alert bad" role="alert">No se pudo iniciar la aplicación: '+String(e&&e.message||e).replace(/[<>&]/g,'')+'</div></div></div>';});
 
 </script>
+<script id="vb-login-skin">(function(){var C={"cont": ".pub", "card": ".pub .wrap", "test": "Acceso del equipo", "acc": "#FF841A", "title": "Tu servicio técnico, a la vista", "sub": "Recepción, diagnóstico, presupuesto, reparación y entrega en un solo lugar.", "k": [["📱", "Equipos en el taller", "Cada uno con su estado"], ["🧾", "Presupuestos", "Aprobados por WhatsApp"], ["💵", "Caja y cobros", "Al día"]]};
+function el(t,c,h){var e=document.createElement(t);e.className=c;e.innerHTML=h;return e;}
+function tick(){var cont=document.querySelector(C.cont);document.querySelectorAll('.vbl-on').forEach(function(x){if(x!==cont)x.classList.remove('vbl-on');});if(!cont)return;
+ cont.classList.remove('vbl-on');var vis=getComputedStyle(cont).display!=='none'&&!cont.hidden&&cont.getClientRects().length>0;
+ var ok=vis&&(!C.test||cont.textContent.indexOf(C.test)>=0);var card=document.querySelector(C.card);
+ if(!ok||!card){cont.classList.remove('vbl-on');cont.querySelectorAll(':scope>.vbl-show,:scope>.vbl-foot').forEach(function(x){x.remove();});return;}
+ cont.classList.add('vbl-on');cont.style.setProperty('--vbl-acc',C.acc);card.classList.add('vbl-card');
+ if(!cont.querySelector(':scope>.vbl-show'))cont.appendChild(el('aside','vbl-show','<div class="vbl-sw"><h2>'+C.title+'</h2><p>'+C.sub+'</p>'+C.k.map(function(k){return '<div class="vbl-k"><i>'+k[0]+'</i><div><small>'+k[1]+'</small><b>'+k[2]+'</b></div></div>';}).join('')+'</div>'));
+ if(!cont.querySelector(':scope>.vbl-foot')){var f=el('footer','vbl-foot','Desarrollado por <b>VINCULAR BUSINESS</b><div><a href="https://wa.me/5493874484132?text='+encodeURIComponent('Hola Vincular Business! Quiero información sobre el sistema.')+'" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">💬</a><a href="https://www.vincularbusiness.com.ar/" target="_blank" rel="noopener" title="Web" aria-label="Web">🌐</a><a href="mailto:vincularbusiness@gmail.com" title="Correo" aria-label="Correo">✉️</a></div>');card.insertAdjacentElement('afterend',f);}}
+setInterval(tick,400);document.addEventListener('DOMContentLoaded',tick);})();</script>
 </body>
 </html>
