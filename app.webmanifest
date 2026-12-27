@@ -29,7 +29,7 @@
  ],
  "id": "./?app=sistema",
  "name": "Servicio Técnico Demo · Sistema",
- "short_name": "VB",
+ "short_name": "Servicio Técnico",
  "description": "Sistema de gestión: ventas, caja, stock, clientes, reparto y seguridad.",
  "start_url": "./#acceso",
  "orientation": "any",
